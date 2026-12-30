@@ -1,0 +1,29 @@
+APSIAN DIARIES   •   Army Public School, L.B.S. Marg, Lucknow
+Class 10 I   /   Batch 2026–27
+
+KEEP THIS FOLDER PRIVATE. It contains the actual roster. Never push it, admin.txt, any QR, seed.sql or preview.html to GitHub. For a local tour, open preview.html and use Committee sign-in in the footer. The preview is a simulation. Only the deployed site can issue real passes.
+
+UPDATING THE PREVIOUS CLOUDFLARE VERSION
+1. Back up D1 privately. Upload only the contents of APSian-Diaries-GitHub.zip to the root of the existing repository. Replace both public and functions. Keep the production database binding named DB. No new npm commands or frontend keys.
+2. If you already have the 53 accounts, skip schema, roster and First-Admin. Your existing credentials still work. Open the production site, choose Committee sign-in in the footer, use ID admin and your existing admin code. Set a unique personal passphrase. The extra diary_locks table is created automatically. Members set their own passphrase the first time they sign in to this version.
+3. IMPORTANT. Disable/remove earlier deployments and untrusted preview access to production D1. Older code with a live D1 binding could still authenticate by QR alone. If an older repo contained staff names, changing files does not remove them from repository history. Limit GitHub and Cloudflare access to trusted owners. Reissue any previously exposed passes. Confirm old URLs cannot read production data.
+
+NEW SETUP
+1. Create a GitHub repository with just the extracted public/ and functions/ directories at the root. Use Cloudflare Pages with Git integration. Select main, framework None, build command exit 0, output public. Do not enable GitHub Pages.
+2. Create a fresh Cloudflare D1 database. In the D1 Console run the four commands from schema.sql one by one. Run the complete single command in roster.sql. This creates 52 inactive student/teacher accounts.
+3. In Cloudflare Pages project settings, add a production D1 binding named DB to this database. Redeploy. Use your final HTTPS address. Avoid analytics scripts, public access to previews and request body logging.
+4. Open First-Admin.html offline on your own computer. Enter the final site root, e.g. https://your-project.pages.dev/ and generate the private ZIP. Extract it securely. Run its seed.sql in D1 Console. This creates the admin account or rotates its code. Keep admin.png and admin.txt private. Check with SELECT count(*) FROM people; expect 53.
+5. Visit the site. In the footer click Committee sign-in. Use admin and the code from line 3 of admin.txt. Pick a new unique passphrase of 12 or more characters and store it privately. Set this up before sharing the site. A pass plus the personal phrase is required after enrolment.
+
+USING YOUR PANEL
+• QR passes — search by name or internal ID. Check the recipient, select 7, 30, 90 or 365 days, and generate. Download the PNG or the two-line manual login file before closing. The panel cannot show the same code again. If the download fails, replace the QR. Give each person only their own pass. Scan via a trusted scanner, or enter ID and code manually. A roll number works only if supplied. No need to collect additional personal identifiers.
+• Verify recipients in person for first sign-in. Whoever holds an unclaimed pass can claim it first. After enrolment, replacing a QR does not reset the passphrase. Revoke stops subsequent API reads and writes. It cannot erase content already displayed, copied or saved.
+• Edit scrapbook — preview, then publish. The cover is public. Teacher memories, captions, the farewell letter and notice are batch-only. The editor does not change personal notes. Members can refresh their desk or reload to see updates. Gallery images are sample Unsplash assets. Keep actual class photos out of public/. Use a restricted Google Drive album with permission from everyone involved.
+• Contact links — add your committee email, group invitation, photo submission link and album link. Control access separately in Drive and WhatsApp. Links can be forwarded.
+• Inbox — read or delete feedback. Only the latest 100 appear at once. The sender’s ID is attached.
+• Teachers can draft, publish, withdraw and delete their own notes. A published batch note is visible to the class. A private note is visible to its teacher and, once published, the named recipient. Students can edit their own slam entries. Profiles, signatures, names and supplied rolls are shared with logged-in batch members. Use a fun doodle, never a legal signature.
+
+PRIVACY AND RECOVERY
+The admin panel has no private-note reader or passphrase reset. Database owners and people with deployment privileges remain trusted. D1 stores readable notes, not end-to-end encrypted messages. The code uses SHA-256 pass digests and a client-derived PBKDF2 proof. Keep the site on HTTPS. Do not record requests. Five failed passphrase attempts cause a ten-minute pause. Browser state is kept in memory. Sign out before leaving a shared device. The app signs out after about 15 minutes of inactivity.
+For a lost pass, verify identity, revoke and replace it. If the admin pass is lost, generate and apply a new First-Admin seed. For a forgotten phrase, the trusted D1 owner must verify identity, revoke the old pass first, then remove only that person's lock record in diary_locks and issue a fresh private pass. This gives the next claimant access to the old account history. Never reset on an unverified request. Keep a record of resets and inform the owner.
+Before release, test a teacher draft, published batch note and private note with two separate student accounts. Delete sample notes, remove test enrolments under supervision and replace test passes before hand-off. Get school and family approval. Agree on a data deletion date. Cloudflare project documents at https://developers.cloudflare.com/pages/functions/bindings/
